@@ -119,7 +119,16 @@ export const PushDrawer = ({
           ...styles?.handle,
         }}
       >
-        <Button onClick={() => setOpen(!open)} style={styles?.button}>
+        <Button
+          onClick={() => setOpen(!open)}
+          style={{
+            background: 'white',
+            color: 'gray',
+            border: 'none',
+            marginTop: 16,
+            ...styles?.button,
+          }}
+        >
           {(open && position === 'left') || (!open && position === 'right') ? (
             <ChevronDoubleLeft />
           ) : (
