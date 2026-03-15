@@ -3,6 +3,7 @@ import { useRef, useState, useLayoutEffect } from "react";
 import ChevronDoubleLeft from "@spectrum-icons/workflow/ChevronDoubleLeft";
 import ChevronDoubleRight from "@spectrum-icons/workflow/ChevronDoubleRight";
 import { Button } from 'react-aria-components';
+import { useControllableState } from "../hooks/useControllableState";
 
 export type PushDrawerSections = 'container' | 'handle' | 'button' | 'content';
 
@@ -36,6 +37,16 @@ export type PushDrawerProps = {
   isDefaultOpen?: boolean;
 
   /**
+   * Optional control value for drawer's open state. This state can also be managed locally with the drawer's double chevron button.
+   */
+  isOpen?: boolean;
+  
+  /**
+   * Optional control setter for drawer's open state. This state can also be managed locally with the drawer's double chevron button.
+   */
+  onIsOpenChange?: (open: boolean) => void;
+
+  /**
    * CSS style overrides for each section of the drawer ('container' | 'handle' | 'button' | 'content').
    */
   styles?: { [key in PushDrawerSections]: React.CSSProperties };
@@ -64,13 +75,19 @@ export const PushDrawer = ({
   openWidth,
   closedWidth = 40,
   isDefaultOpen = false,
+  isOpen,
+  onIsOpenChange,
   contextualIcon,
   styles,
   children,
 }: PushDrawerProps) => {
   const contentRef = useRef<HTMLDivElement>(null);
-  const [open, setOpen] = useState(isDefaultOpen);
   const [contentWidth, setContentWidth] = useState(0);
+  const [open, setOpen] = useControllableState({
+    value: isOpen,
+    defaultValue: isDefaultOpen,
+    onChange: onIsOpenChange
+  });
 
   useLayoutEffect(() => {
     if (contentRef.current) {
