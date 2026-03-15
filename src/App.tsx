@@ -57,7 +57,7 @@ function App() {
           <h1>hey buddy</h1>
           <h1>hey buddy</h1>
         </PushDrawer>
-        <main style={{ display: 'flex', justifyContent: 'space-between', width: '100%' }}>
+        <main style={{ display: 'flex', justifyContent: 'space-between', flex: 1 }}>
           <div>
             <h1>Main Content</h1>
             <p>Content</p>
