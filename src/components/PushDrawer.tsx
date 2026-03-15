@@ -59,6 +59,8 @@ export type PushDrawerProps = {
 
 /**
  * Collapsible container that expands from a thin visible strip and pushes adjacent page content as it opens.
+ * 
+ * Must be inside flex container along with main page content.
  *
  * @example
  * ```tsx
